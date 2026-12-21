@@ -1,0 +1,6 @@
+{
+  "name": "Kala — Ruang Fokus & Jadwal Harian",
+  "description": "Landing page modern dan minimalis untuk Kala, aplikasi perencanaan harian, blok fokus, dan catatan kerja dalam Bahasa Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

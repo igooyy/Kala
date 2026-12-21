@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kala — Ruang Fokus &amp; Jadwal Harian untuk Tim Kreatif</title>
+    <meta
+      name="description"
+      content="Jadwalkan fokus, selesaikan karya penting. Kala menggabungkan kalender harian, blok fokus otomatis, dan catatan kerja dalam satu ruang tenang."
+    />
+    <meta name="theme-color" content="#f6f8fb" id="meta-theme-color" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Kala — Ruang Fokus &amp; Jadwal Harian" />
+    <meta
+      property="og:description"
+      content="Jadwalkan fokus, selesaikan karya penting. Aplikasi perencanaan harian minimalis untuk tim kreatif dan pekerja independen."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kala — Ruang Fokus &amp; Jadwal Harian" />
+    <meta
+      name="twitter:description"
+      content="Jadwalkan fokus, selesaikan karya penting tanpa tenggelam dalam rapat dan notifikasi."
+    />
+
+    <!-- Favicon SVG Inline -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3Cpath d='M16 11v5l3.5 2' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+
+    <!-- Anti-flash theme script: berjalan sinkron sebelum CSS dirender -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kala-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : prefersDark
+              ? 'dark'
+              : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#070b12' : '#f6f8fb');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- Google Fonts: maksimal 2 keluarga dengan display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <!-- Latar belakang ambient dengan orb gradient blur (murni CSS transform) -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- 1. Navbar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#beranda" class="brand" aria-label="Kala — Kembali ke atas">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#logo-grad)" />
+            <circle cx="16" cy="16" r="7.5" stroke="#ffffff" stroke-width="2.2" />
+            <path
+              d="M16 11.5V16L19.5 18.2"
+              stroke="#ffffff"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="brand-name">Kala</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navigasi utama">
+          <a href="#fitur" class="nav-link">Fitur</a>
+          <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
+          <a href="#harga" class="nav-link">Harga</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Ganti mode terang dan gelap"
+            aria-pressed="false"
+            title="Ganti tema"
+          >
+            <svg
+              class="icon-sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm nav-cta"
+            data-open-modal="Pro"
+          >
+            Coba Gratis
+          </button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg
+              class="icon-menu"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg
+              class="icon-close"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu mobile -->
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="mobile-menu-inner" aria-label="Navigasi seluler">
+          <a href="#fitur" class="mobile-link">Fitur</a>
+          <a href="#cara-kerja" class="mobile-link">Cara Kerja</a>
+          <a href="#showcase" class="mobile-link">Tampilan</a>
+          <a href="#harga" class="mobile-link">Harga</a>
+          <a href="#faq" class="mobile-link">FAQ</a>
+          <button
+            type="button"
+            class="btn btn-primary btn-full mobile-cta"
+            data-open-modal="Pro"
+          >
+            Coba Gratis 14 Hari
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="konten-utama">
+      <!-- 2. Hero -->
+      <section class="hero section" id="beranda">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow hero-stagger" style="--stagger: 0">
+              Ruang Kerja Tenang <span aria-hidden="true">·</span> Untuk Tim Kreatif Indonesia
+            </p>
+            <h1 class="hero-title hero-stagger" style="--stagger: 1">
+              Jadwalkan fokus, selesaikan <span class="text-gradient">karya penting</span> setiap hari.
+            </h1>
+            <p class="hero-subtitle hero-stagger" style="--stagger: 2">
+              Kala menyatukan kalender harian, blok kerja mendalam, dan catatan rapat
+              dalam satu kanvas bersih—agar hari Anda kembali terstruktur tanpa notifikasi berlebihan.
+            </p>
+            <div class="hero-actions hero-stagger" style="--stagger: 3">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-open-modal="Pribadi"
+              >
+                <span>Mulai Gratis</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <a href="#cara-kerja" class="btn btn-secondary">
+                Lihat Cara Kerja
+              </a>
+            </div>
+            <p class="hero-note hero-stagger" style="--stagger: 4">
+              Tanpa kartu kredit <span aria-hidden="true">·</span> Terhubung dengan Google Calendar &amp; Outlook <span aria-hidden="true">·</span> Siap dalam 2 menit
+            </p>
+          </div>
+
+          <!-- Visual Hero Parallax Berlapis -->
+          <div class="hero-visual" aria-label="Pratinjau antarmuka Kala">
+            <!-- Dekorasi cincin geometris parallax belakang -->
+            <div class="hero-geo hero-geo-ring" data-parallax="0.14" aria-hidden="true">
+              <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+                <circle cx="130" cy="130" r="118" stroke="url(#ring-grad)" stroke-width="1.5" stroke-dasharray="6 10" />
+                <defs>
+                  <linearGradient id="ring-grad" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Kartu mockup utama (glass) -->
+            <div class="hero-mockup glass-surface" data-parallax="0.06">
+              <div class="mockup-header">
+                <div class="mockup-date">
+                  <span class="mockup-day">Selasa, 12 Mei</span>
+                  <span class="mockup-sub">3 blok fokus · 4 jam 30 mnt</span>
+                </div>
+                <div class="mockup-tabs" role="tablist" aria-label="Pratinjau mode Kala">
+                  <button
+                    type="button"
+                    class="mockup-tab is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-hero-tab="jadwal"
+                  >
+                    Jadwal
+                  </button>
+                  <button
+                    type="button"
+                    class="mockup-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-hero-tab="fokus"
+                  >
+                    Fokus
+                  </button>
+                  <button
+                    type="button"
+                    class="mockup-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-hero-tab="catatan"
+                  >
+                    Catatan
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel 1: Jadwal -->
+              <div class="mockup-panel is-active" data-hero-panel="jadwal" role="tabpanel">
+                <div class="schedule-row">
+                  <span class="schedule-time tabular-nums">08:30</span>
+                  <div class="schedule-item is-accent">
+                    <strong>Rancang alur onboarding baru</strong>
+                    <span>Blok fokus · 90 mnt · Notifikasi senyap</span>
+                  </div>
+                </div>
+                <div class="schedule-row">
+                  <span class="schedule-time tabular-nums">10:30</span>
+                  <div class="schedule-item">
+                    <strong>Tinjauan mingguan tim produk</strong>
+                    <span>Rapat singkat · 30 mnt</span>
+                  </div>
+                </div>
+                <div class="schedule-row">
+                  <span class="schedule-time tabular-nums">13:30</span>
+                  <div class="schedule-item is-accent-soft">
+                    <strong>Susun ringkasan presentasi klien</strong>
+                    <span>Blok fokus · 120 mnt</span>
+                  </div>
+                </div>
+                <div class="schedule-row">
+                  <span class="schedule-time tabular-nums">16:00</span>
+                  <div class="schedule-item">
+                    <strong>Rekap harian &amp; tutup hari</strong>
+                    <span>Rutinitas · 15 mnt</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Fokus -->
+              <div class="mockup-panel" data-hero-panel="fokus" role="tabpanel" hidden>
+                <div class="focus-preview">
+                  <svg class="focus-ring" width="144" height="144" viewBox="0 0 144 144" aria-hidden="true">
+                    <circle cx="72" cy="72" r="60" stroke="var(--border-subtle)" stroke-width="8" fill="none" />
+                    <circle
+                      cx="72"
+                      cy="72"
+                      r="60"
+                      stroke="url(#focus-grad)"
+                      stroke-width="8"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-dasharray="377"
+                      stroke-dashoffset="110"
+                      transform="rotate(-90 72 72)"
+                    />
+                    <defs>
+                      <linearGradient id="focus-grad" x1="0" y1="0" x2="144" y2="144" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#2563eb" />
+                        <stop offset="100%" stop-color="#0ea5e9" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="focus-timer-text">
+                    <span class="focus-clock tabular-nums" id="demo-clock">42:15</span>
+                    <span class="focus-label">Rancang alur onboarding</span>
+                  </div>
+                </div>
+                <p class="focus-caption">
+                  Sisa 42 menit sebelum istirahat otomatis selama 15 menit.
+                </p>
+              </div>
+
+              <!-- Panel 3: Catatan -->
+              <div class="mockup-panel" data-hero-panel="catatan" role="tabpanel" hidden>
+                <div class="note-preview">
+                  <p class="note-heading">Keputusan Tinjauan Produk</p>
+                  <ul class="note-list">
+                    <li>Pangkas langkah pendaftaran menjadi 2 layar</li>
+                    <li>Uji kontras kartu glass di mode gelap OLED</li>
+                    <li>Jadwalkan sesi demo pengguna Jumat pukul 14:00</li>
+                  </ul>
+                  <p class="note-footer">Terhubung otomatis ke blok fokus pukul 13:30</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu melayang kecil dengan kecepatan parallax berlawanan -->
+            <div class="hero-float hero-float-top glass-card-lite" data-parallax="-0.09" aria-hidden="true">
+              <span class="float-value tabular-nums">+2,5 jam</span>
+              <span class="float-label">waktu fokus terjaga hari ini</span>
+            </div>
+
+            <div class="hero-float hero-float-bottom glass-card-lite" data-parallax="-0.05" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span>Rapat dadakan ditunda otomatis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Logo Klien / Social Proof & Counter -->
+      <section class="proof-section" aria-label="Dipercaya tim kreatif dan metrik penggunaan">
+        <div class="container">
+          <p class="proof-heading reveal">Dipakai sehari-hari oleh tim produk, studio desain, dan agensi independen</p>
+          <div class="logo-row reveal" aria-label="Daftar klien">
+            <span class="client-logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L2 20h6l4-7.5L16 20h6L12 2z" />
+              </svg>
+              Arsa Studio
+            </span>
+            <span class="client-logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="3" />
+                <path d="M9 12h6" />
+              </svg>
+              Nusa Lab
+            </span>
+            <span class="client-logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="4" width="5" height="16" rx="1.5" />
+                <rect x="10" y="9" width="5" height="11" rx="1.5" />
+                <rect x="17" y="6" width="4" height="14" rx="1.5" />
+              </svg>
+              Pilar Karya
+            </span>
+            <span class="client-logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+              </svg>
+              Rupa Digital
+            </span>
+            <span class="client-logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M4 6h16M12 6v12" />
+              </svg>
+              Teras Media
+            </span>
+          </div>
+
+          <div class="metrics-strip reveal">
+            <div class="metric-item">
+              <span
+                class="metric-value tabular-nums"
+                data-counter="14200"
+                data-suffix="+"
+              >14.200+</span>
+              <span class="metric-label">Pengguna aktif mingguan di 18 kota</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span
+                class="metric-value tabular-nums"
+                data-counter="38"
+                data-suffix="%"
+              >38%</span>
+              <span class="metric-label">Penurunan rapat tak terjadwal per kuartal</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span
+                class="metric-value tabular-nums"
+                data-counter="4.9"
+                data-decimals="1"
+                data-suffix="/5"
+              >4,9/5</span>
+              <span class="metric-label">Kepuasan tim setelah 30 hari pemakaian</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Fitur (6 kartu glass bergaya bento asimetris) -->
+      <section class="section" id="fitur">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Fitur Utama</p>
+            <h2 class="section-title">Dirancang untuk melindungi perhatian Anda, bukan memperebutkannya.</h2>
+            <p class="section-desc">
+              Setiap alat bekerja tenang di belakang layar agar Anda tahu persis apa yang perlu dikerjakan sekarang.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card feature-wide glass-surface reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Blok Fokus Otomatis</h3>
+              <p class="feature-text">
+                Kala membaca kalender Anda setiap pagi dan mengunci slot kosong terpanjang menjadi sesi kerja tanpa gangguan—lengkap dengan status sibuk yang tersinkron ke tim.
+              </p>
+              <div class="feature-mini-visual" aria-hidden="true">
+                <div class="mini-bar"><span style="width: 72%"></span></div>
+                <div class="mini-meta tabular-nums">08:30 – 10:30 · Kerja Mendalam</div>
+              </div>
+            </article>
+
+            <article class="feature-card glass-surface reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="3" />
+                  <path d="M8 2v4M16 2v4M3 10h18" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Sinkronisasi Dua Arah</h3>
+              <p class="feature-text">
+                Gabungkan jadwal kerja dan pribadi dari Google Calendar serta Outlook tanpa bentrok atau duplikasi agenda.
+              </p>
+            </article>
+
+            <article class="feature-card glass-surface reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h5" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Catatan Terhubung</h3>
+              <p class="feature-text">
+                Tulis poin rapat dan daftar tindak lanjut tepat di dalam kartu jadwal sehingga konteks selalu tersedia saat Anda mulai bekerja.
+              </p>
+            </article>
+
+            <article class="feature-card glass-surface reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <path d="M6 2v3M10 2v3M14 2v3" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Proteksi Jam Istirahat</h3>
+              <p class="feature-text">
+                Kunci jam makan siang dan batas selesai kerja secara otomatis supaya rapat sore tidak menggeser waktu pribadi Anda.
+              </p>
+            </article>
+
+            <article class="feature-card glass-surface reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h4l3-7 4 14 3-7h4" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Rekap Harian Ringkas</h3>
+              <p class="feature-text">
+                Dapatkan rangkuman lima baris di akhir hari: tugas yang tuntas, sisa prioritas, dan rencana awal untuk esok pagi.
+              </p>
+            </article>
+
+            <article class="feature-card feature-wide glass-surface reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Ruang Tim Tanpa Gangguan</h3>
+              <p class="feature-text">
+                Lihat jam fokus bersama seluruh anggota tim tanpa membuka isi catatan pribadi. Anda tahu kapan saat tepat berdiskusi dan kapan rekan sedang berkarya.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Cara Kerja (3 langkah timeline) -->
+      <section class="section" id="cara-kerja">
+        <div class="container">
+          <div class="section-header section-header-center reveal">
+            <p class="section-kicker">Cara Kerja</p>
+            <h2 class="section-title">Mulai bekerja lebih tenang dalam tiga langkah sederhana.</h2>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-step reveal">
+              <div class="timeline-marker tabular-nums" aria-hidden="true">01</div>
+              <div class="timeline-body">
+                <h3>Hubungkan kalender Anda</h3>
+                <p>
+                  Tautkan Google Calendar atau Outlook dalam satu klik. Kala segera memetakan jadwal rapat tetap dan jam senggang yang tersedia.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-step reveal">
+              <div class="timeline-marker tabular-nums" aria-hidden="true">02</div>
+              <div class="timeline-body">
+                <h3>Tentukan tiga prioritas</h3>
+                <p>
+                  Masukkan tugas terpenting minggu ini beserta estimasi durasinya. Sistem menyusun urutan blok fokus yang paling realistis.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-step reveal">
+              <div class="timeline-marker tabular-nums" aria-hidden="true">03</div>
+              <div class="timeline-body">
+                <h3>Jalankan hari dengan ritme</h3>
+                <p>
+                  Masuk ke mode fokus tanpa suara. Bila rapat bergeser mendadak, Kala menata ulang slot sisa hari secara otomatis.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. Showcase Produk dengan Parallax -->
+      <section class="section showcase-section" id="showcase">
+        <div class="container showcase-grid">
+          <div class="showcase-copy reveal">
+            <p class="section-kicker">Pratinjau Ruang Kerja</p>
+            <h2 class="section-title">Satu tampilan jernih untuk merencanakan, mengeksekusi, dan meninjau.</h2>
+            <p class="section-desc">
+              Pilih sudut pandang sesuai kebutuhan Anda tanpa berpindah antar banyak tab aplikasi.
+            </p>
+
+            <div class="showcase-tabs" role="tablist" aria-label="Fitur tampilan Kala">
+              <button
+                type="button"
+                class="showcase-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-showcase-tab="mingguan"
+              >
+                <span class="tab-title">Tampilan Mingguan</span>
+                <span class="tab-desc">Lihat kepadatan rapat dan blok fokus lima hari sekaligus.</span>
+              </button>
+              <button
+                type="button"
+                class="showcase-tab"
+                role="tab"
+                aria-selected="false"
+                data-showcase-tab="fokus"
+              >
+                <span class="tab-title">Mode Fokus Penuh</span>
+                <span class="tab-desc">Layar tenang hanya dengan satu tugas aktif dan penghitung waktu.</span>
+              </button>
+              <button
+                type="button"
+                class="showcase-tab"
+                role="tab"
+                aria-selected="false"
+                data-showcase-tab="tim"
+              >
+                <span class="tab-title">Ringkasan Tim</span>
+                <span class="tab-desc">Temukan jendela rapat bersama tanpa mengganggu jam mendalam.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-stage">
+            <div class="showcase-backdrop-shape" data-parallax="-0.08" aria-hidden="true"></div>
+            <div class="showcase-frame glass-surface" data-parallax="0.06">
+              <div class="window-chrome" aria-hidden="true">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-title" id="showcase-window-title">Kala — Tampilan Mingguan</span>
+              </div>
+
+              <!-- Panel Mingguan -->
+              <div class="showcase-panel is-active" data-showcase-panel="mingguan" role="tabpanel">
+                <svg
+                  class="showcase-svg"
+                  viewBox="0 0 560 320"
+                  width="560"
+                  height="320"
+                  role="img"
+                  aria-label="Ilustrasi jadwal mingguan dengan blok fokus berwarna biru"
+                >
+                  <defs>
+                    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2563eb" />
+                      <stop offset="100%" stop-color="#0ea5e9" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Header hari -->
+                  <g fill="var(--text-muted)" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">
+                    <text x="64" y="28">Sen</text>
+                    <text x="166" y="28">Sel</text>
+                    <text x="268" y="28">Rab</text>
+                    <text x="370" y="28">Kam</text>
+                    <text x="472" y="28">Jum</text>
+                  </g>
+                  <!-- Jam -->
+                  <g fill="var(--text-muted)" font-size="10" font-family="Plus Jakarta Sans, sans-serif">
+                    <text x="16" y="72">09:00</text>
+                    <text x="16" y="132">11:00</text>
+                    <text x="16" y="192">13:00</text>
+                    <text x="16" y="252">15:00</text>
+                  </g>
+                  <!-- Garis grid tipis -->
+                  <g stroke="var(--border-subtle)" stroke-width="1">
+                    <line x1="56" y1="48" x2="544" y2="48" />
+                    <line x1="56" y1="108" x2="544" y2="108" />
+                    <line x1="56" y1="168" x2="544" y2="168" />
+                    <line x1="56" y1="228" x2="544" y2="228" />
+                    <line x1="56" y1="288" x2="544" y2="288" />
+                  </g>
+                  <!-- Blok Fokus -->
+                  <rect x="64" y="56" width="82" height="84" rx="10" fill="url(#accent-bar)" opacity="0.92" />
+                  <rect x="166" y="56" width="82" height="58" rx="10" fill="url(#accent-bar)" opacity="0.22" />
+                  <rect x="166" y="128" width="82" height="92" rx="10" fill="url(#accent-bar)" opacity="0.92" />
+                  <rect x="268" y="64" width="82" height="104" rx="10" fill="url(#accent-bar)" opacity="0.92" />
+                  <rect x="370" y="114" width="82" height="50" rx="10" fill="url(#accent-bar)" opacity="0.22" />
+                  <rect x="370" y="182" width="82" height="88" rx="10" fill="url(#accent-bar)" opacity="0.92" />
+                  <rect x="472" y="56" width="66" height="96" rx="10" fill="url(#accent-bar)" opacity="0.22" />
+                  <!-- Label blok -->
+                  <g fill="#ffffff" font-size="10" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">
+                    <text x="74" y="78">Fokus</text>
+                    <text x="74" y="94" opacity="0.85" font-weight="400">Riset UX</text>
+                    <text x="176" y="150">Fokus</text>
+                    <text x="176" y="166" opacity="0.85" font-weight="400">Desain UI</text>
+                    <text x="278" y="86">Fokus</text>
+                    <text x="278" y="102" opacity="0.85" font-weight="400">Prototipe</text>
+                    <text x="380" y="204">Fokus</text>
+                    <text x="380" y="220" opacity="0.85" font-weight="400">Review</text>
+                  </g>
+                  <!-- Blok netral rapat -->
+                  <rect x="64" y="182" width="82" height="44" rx="10" fill="var(--surface-solid)" stroke="var(--border-subtle)" />
+                  <rect x="268" y="202" width="82" height="44" rx="10" fill="var(--surface-solid)" stroke="var(--border-subtle)" />
+                  <rect x="472" y="190" width="66" height="44" rx="10" fill="var(--surface-solid)" stroke="var(--border-subtle)" />
+                  <g fill="var(--text-secondary)" font-size="10" font-family="Plus Jakarta Sans, sans-serif" font-weight="500">
+                    <text x="74" y="208">Sinkron</text>
+                    <text x="278" y="228">Demo</text>
+                    <text x="482" y="216">Rekap</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Panel Mode Fokus -->
+              <div class="showcase-panel" data-showcase-panel="fokus" role="tabpanel" hidden>
+                <div class="stage-focus">
+                  <p class="stage-focus-kicker">Sesi Mendalam · 09:00 – 10:30</p>
+                  <h3 class="stage-focus-title">Finalisasi sistem warna dan kontras halaman utama</h3>
+                  <div class="stage-focus-progress">
+                    <span style="width: 64%"></span>
+                  </div>
+                  <div class="stage-focus-meta tabular-nums">
+                    <span>58 menit berlalu</span>
+                    <span>32 menit tersisa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel Ringkasan Tim -->
+              <div class="showcase-panel" data-showcase-panel="tim" role="tabpanel" hidden>
+                <div class="stage-team">
+                  <div class="team-row">
+                    <span class="team-avatar">AD</span>
+                    <div class="team-info">
+                      <strong>Ayu Damayanti</strong>
+                      <span>Fokus hingga 11:00</span>
+                    </div>
+                    <span class="team-slot tabular-nums">Senggang 13:30</span>
+                  </div>
+                  <div class="team-row">
+                    <span class="team-avatar">BP</span>
+                    <div class="team-info">
+                      <strong>Bagas Pratama</strong>
+                      <span>Rapat klien hingga 10:30</span>
+                    </div>
+                    <span class="team-slot tabular-nums">Senggang 13:30</span>
+                  </div>
+                  <div class="team-row">
+                    <span class="team-avatar">CN</span>
+                    <div class="team-info">
+                      <strong>Citra Nugroho</strong>
+                      <span>Fokus hingga 12:00</span>
+                    </div>
+                    <span class="team-slot tabular-nums">Senggang 13:30</span>
+                  </div>
+                  <p class="team-recommendation">
+                    Jendela terbaik rapat bersama hari ini: <strong>13:30 – 14:15 WIB</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Testimoni (3 kartu glass) -->
+      <section class="section" id="testimoni">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Cerita Pengguna</p>
+            <h2 class="section-title">Perubahan nyata dari tim yang berhenti bekerja secara reaktif.</h2>
+          </div>
+
+          <div class="testimonials-grid">
+            <figure class="testimonial-card glass-surface reveal">
+              <blockquote>
+                “Sebelumnya setengah minggu habis di rapat dadakan. Sejak memakai blok fokus otomatis Kala, tim desain kami menghemat hampir 6 jam kerja mendalam setiap pekan.”
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <div class="author-avatar" aria-hidden="true">DR</div>
+                <div>
+                  <strong>Dina Rahmawati</strong>
+                  <span>Kepala Desain · Arsa Studio</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonial-card glass-surface reveal">
+              <blockquote>
+                “Tampilan mingguannya sangat bersih dan tidak membebani mata di mode gelap. Catatan rapat yang langsung menempel di jadwal membuat tindak lanjut tidak pernah tercecer.”
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <div class="author-avatar" aria-hidden="true">RP</div>
+                <div>
+                  <strong>Rizky Mahendra</strong>
+                  <span>Manajer Produk · Nusa Lab</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonial-card glass-surface reveal">
+              <blockquote>
+                “Sebagai pekerja lepas yang mengelola empat klien, proteksi jam istirahat Kala benar-benar menjaga ritme kerja saya tetap sehat tanpa perlu menolak jadwal secara manual.”
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <div class="author-avatar" aria-hidden="true">NL</div>
+                <div>
+                  <strong>Nadia Larasati</strong>
+                  <span>Konsultan Konten · Teras Media</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Harga (3 paket, satu ditonjolkan) -->
+      <section class="section" id="harga">
+        <div class="container">
+          <div class="section-header section-header-center reveal">
+            <p class="section-kicker">Paket Harga</p>
+            <h2 class="section-title">Transparan dan fleksibel mengikuti skala tim Anda.</h2>
+            <p class="section-desc">
+              Mulai gratis tanpa batas waktu. Tingkatkan paket kapan saja saat kebutuhan fokus tim bertambah.
+            </p>
+
+            <div class="billing-toggle" role="group" aria-label="Pilih siklus pembayaran">
+              <button
+                type="button"
+                class="billing-btn is-active"
+                data-billing="monthly"
+                aria-pressed="true"
+              >
+                Bulanan
+              </button>
+              <button
+                type="button"
+                class="billing-btn"
+                data-billing="yearly"
+                aria-pressed="false"
+              >
+                Tahunan <span class="billing-save">Hemat 20%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Paket 1: Pribadi -->
+            <article class="pricing-card glass-surface reveal">
+              <div class="pricing-head">
+                <h3 class="pricing-name">Pribadi</h3>
+                <p class="pricing-desc">Untuk individu yang ingin merapikan ritme kerja harian.</p>
+              </div>
+              <div class="pricing-price">
+                <span class="price-currency">Rp</span>
+                <span class="price-amount tabular-nums" data-monthly="0" data-yearly="0">0</span>
+                <span class="price-period">/ bulan</span>
+              </div>
+              <ul class="pricing-features">
+                <li>1 integrasi kalender utama</li>
+                <li>Hingga 5 blok fokus otomatis per minggu</li>
+                <li>Catatan harian terhubung</li>
+                <li>Mode terang dan gelap</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-secondary btn-full"
+                data-open-modal="Pribadi"
+              >
+                Mulai Gratis
+              </button>
+            </article>
+
+            <!-- Paket 2: Pro (Ditonjolkan) -->
+            <article class="pricing-card pricing-featured glass-surface reveal">
+              <p class="featured-label">Paling Populer</p>
+              <div class="pricing-head">
+                <h3 class="pricing-name">Pro</h3>
+                <p class="pricing-desc">Untuk profesional dan kreator yang menjaga fokus penuh setiap hari.</p>
+              </div>
+              <div class="pricing-price">
+                <span class="price-currency">Rp</span>
+                <span class="price-amount tabular-nums" data-monthly="59.000" data-yearly="47.000">59.000</span>
+                <span class="price-period">/ bulan</span>
+              </div>
+              <ul class="pricing-features">
+                <li>Integrasi kalender tanpa batas</li>
+                <li>Blok fokus &amp; penataan ulang otomatis</li>
+                <li>Proteksi jam istirahat &amp; batas kerja</li>
+                <li>Rekap harian &amp; laporan mingguan</li>
+                <li>Dukungan prioritas via email</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-primary btn-full"
+                data-open-modal="Pro"
+              >
+                Coba Pro 14 Hari
+              </button>
+            </article>
+
+            <!-- Paket 3: Tim -->
+            <article class="pricing-card glass-surface reveal">
+              <div class="pricing-head">
+                <h3 class="pricing-name">Tim</h3>
+                <p class="pricing-desc">Untuk studio dan perusahaan yang menyelaraskan waktu bersama.</p>
+              </div>
+              <div class="pricing-price">
+                <span class="price-currency">Rp</span>
+                <span class="price-amount tabular-nums" data-monthly="129.000" data-yearly="103.000">129.000</span>
+                <span class="price-period">/ anggota / bulan</span>
+              </div>
+              <ul class="pricing-features">
+                <li>Semua fitur dalam paket Pro</li>
+                <li>Ringkasan ketersediaan jam fokus tim</li>
+                <li>Pencari jendela rapat lintas zona waktu</li>
+                <li>Kontrol admin &amp; tagihan terpusat</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-secondary btn-full"
+                data-open-modal="Tim"
+              >
+                Jadwalkan Demo Tim
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FAQ (Accordion semantik <details>) -->
+      <section class="section" id="faq">
+        <div class="container faq-layout">
+          <div class="faq-intro reveal">
+            <p class="section-kicker">Pertanyaan Umum</p>
+            <h2 class="section-title">Hal yang sering ditanyakan sebelum mulai.</h2>
+            <p class="section-desc">
+              Masih ada pertanyaan khusus untuk tim Anda? Hubungi kami lewat email di halo@kala.id.
+            </p>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item glass-surface" open>
+              <summary class="faq-question">
+                <span>Apakah Kala bisa terhubung dengan Google Calendar dan Outlook sekaligus?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Bisa. Di paket Pro dan Tim, Anda dapat menautkan beberapa akun Google Calendar dan Outlook secara bersamaan. Kala akan memblokir waktu bentrok tanpa membocorkan detail acara pribadi kepada rekan kerja.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item glass-surface">
+              <summary class="faq-question">
+                <span>Apakah rekan kerja dapat melihat isi catatan pribadi saya?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Tidak. Secara bawaan, semua catatan dan judul tugas hanya terlihat oleh Anda. Anggota tim lainnya hanya melihat status sederhana seperti “Fokus” atau “Senggang”.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item glass-surface">
+              <summary class="faq-question">
+                <span>Bagaimana jika ada rapat mendadak di jam fokus?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Saat Anda menerima undangan rapat baru yang menimpa blok fokus, Kala otomatis memindahkan sesi fokus tersebut ke slot kosong berikutnya pada hari yang sama atau keesokan paginya.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item glass-surface">
+              <summary class="faq-question">
+                <span>Apakah saya perlu memasang aplikasi di komputer atau ponsel?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Kala berjalan mulus di peramban modern desktop maupun ponsel tanpa instalasi wajib. Anda juga dapat memasangnya sebagai pintasan layar utama agar lebih cepat diakses.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item glass-surface">
+              <summary class="faq-question">
+                <span>Bisakah saya membatalkan langganan kapan saja?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Tentu. Tidak ada kontrak mengikat. Jika Anda membatalkan paket Pro atau Tim, akun otomatis kembali ke paket Pribadi di akhir periode tagihan tanpa menghapus data catatan Anda.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. CTA Penutup -->
+      <section class="section cta-section">
+        <div class="container">
+          <div class="cta-card glass-surface reveal">
+            <p class="section-kicker">Siap Memulai?</p>
+            <h2 class="cta-title">Kembalikan ketenangan di jadwal kerja Anda minggu ini.</h2>
+            <p class="cta-desc">
+              Masukkan email kerja Anda untuk mendapatkan akses awal gratis selama 14 hari tanpa kartu kredit.
+            </p>
+            <form class="cta-form" id="cta-form" novalidate>
+              <label for="cta-email" class="sr-only">Alamat email kerja</label>
+              <input
+                type="email"
+                id="cta-email"
+                name="email"
+                placeholder="nama@perusahaan.id"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Dapatkan Akses</button>
+            </form>
+            <p class="form-feedback" id="cta-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#beranda" class="brand">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="url(#logo-grad)" />
+              <circle cx="16" cy="16" r="7.5" stroke="#ffffff" stroke-width="2.2" />
+              <path d="M16 11.5V16L19.5 18.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-name">Kala</span>
+          </a>
+          <p class="footer-tagline">
+            Jadwalkan fokus, selesaikan karya penting. Dibuat di Bandung untuk tim kreatif dan pekerja pengetahuan.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Produk</h4>
+          <ul>
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#cara-kerja">Cara Kerja</a></li>
+            <li><a href="#showcase">Pratinjau</a></li>
+            <li><a href="#harga">Harga</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sumber Daya</h4>
+          <ul>
+            <li><a href="#faq">Pertanyaan Umum</a></li>
+            <li><a href="#testimoni">Cerita Pengguna</a></li>
+            <li><a href="mailto:halo@kala.id">Hubungi Kami</a></li>
+            <li><a href="#beranda">Panduan Memulai</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ikuti Kami</h4>
+          <div class="social-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Kala di GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Kala di X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Kala di LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; <span id="year">2026</span> Kala. Hak cipta dilindungi.</p>
+        <div class="footer-legal">
+          <a href="#faq">Kebijakan Privasi</a>
+          <span aria-hidden="true">·</span>
+          <a href="#faq">Ketentuan Layanan</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Pendaftaran / Uji Coba (pengganti alert) -->
+    <div
+      class="modal-overlay"
+      id="trial-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog glass-surface">
+        <button
+          type="button"
+          class="modal-close"
+          id="modal-close"
+          aria-label="Tutup dialog"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+
+        <p class="section-kicker" id="modal-plan-label">Paket Pro</p>
+        <h2 class="modal-title" id="modal-title">Mulai uji coba gratis Anda</h2>
+        <p class="modal-desc">
+          Kami akan mengirimkan tautan ruang kerja Kala ke email Anda. Tidak perlu kartu kredit.
+        </p>
+
+        <form id="modal-form" novalidate>
+          <div class="field">
+            <label for="modal-name">Nama lengkap</label>
+            <input type="text" id="modal-name" name="name" placeholder="Contoh: Raka Pratama" required />
+          </div>
+          <div class="field">
+            <label for="modal-email">Email kerja</label>
+            <input type="email" id="modal-email" name="email" placeholder="nama@perusahaan.id" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Kirim Tautan Akses</button>
+          <p class="form-feedback" id="modal-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
